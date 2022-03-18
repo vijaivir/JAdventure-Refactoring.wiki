@@ -33,16 +33,16 @@ The equipItem prior to refactoring
 
 Steps taken:
 1. Increase coverage of unit tests in equipItem method
-** Added a test testEquipItem_ItemAlreadyInLocation in EntityTest to cover case when an item is being equipped in a location that already has a item
+* Added a test testEquipItem_ItemAlreadyInLocation in EntityTest to cover case when an item is being equipped in a location that already has a item
 2. Use IntelliJ's built in refactoring tools to extract a method from lines 193-211 of equipItem method
-** By selecting the lines that you want extracted, we can right click then go Refract->Extract Method.
-** The automated tool made a getEquipmentLocation method that returned an EquipmentLocation
+* By selecting the lines that you want extracted, we can right click then go Refract->Extract Method.
+* The automated tool made a getEquipmentLocation method that returned an EquipmentLocation
 <img width="1676" alt="Entity, extracting process" src="https://user-images.githubusercontent.com/70666840/159064548-88b34b90-f881-4d69-a708-82d13467050a.png">
 3. Modify the auto-generated method 
-** With suggestion from team members, the new method was changed from getEquipmentLocation to deequipEquipment
-** The code that changed the place variable was removed from extracted method and placed back into equipItem function
-** Return value deequipEquipment was changed to void as the place variable is not changed anymore
-** These changes further increased the readability of the code as developers won't need to read through the deequipEquipment method to see how the place variable is changed. 
+* With suggestion from team members, the new method was changed from getEquipmentLocation to deequipEquipment
+* The code that changed the place variable was removed from extracted method and placed back into equipItem function
+* Return value deequipEquipment was changed to void as the place variable is not changed anymore
+* These changes further increased the readability of the code as developers won't need to read through the deequipEquipment method to see how the place variable is changed. 
 The equipItem after to refactoring:
 <img width="1601" alt="entity, changed equipitem" src="https://user-images.githubusercontent.com/70666840/159058026-15647128-ae19-4030-89c6-37814b05ef94.png">
 
