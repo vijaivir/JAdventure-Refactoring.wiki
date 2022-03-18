@@ -5,7 +5,8 @@ Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-jav
 ## Code Smells
 The IntelliJ Deodorant plugin (any other methods?) was used to identify the following code smells:
 
-1. Long Methods:
+1. Bloaters: Long methods, large classes, long parameter lists, or not creating small classes for small objects cause the code to "bloat." This is the most common code smell as developers build on top of their existing code and add new functionality, adding complexity to the code and making it difficult for another person to understand the code. Bloaters can be refactored by extracting some functionality or redundant code into a new method.
+
 2. Feature Envy:
 
 ## Testing Code
