@@ -1,6 +1,6 @@
-# Milestone 2
-
 ## Introduction
+
+Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-java) for Milestone 1 was comparatively small and we were unable to recognize sufficient code smells and refactoring opportunities. After exploring several projects, we decided to work on JAdventure, a text-based Role Playing Game (RPG) written in Java. We chose this project as we were able to identify a variety of code smells and it had a greater unit tests coverage.  
 
 ## Code Smells
 
