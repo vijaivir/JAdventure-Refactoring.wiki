@@ -7,7 +7,7 @@ The IntelliJ Deodorant plugin (any other methods?) was used to identify the foll
 
 1. Bloaters: Long methods, large classes, long parameter lists, or not creating small classes for small objects cause the code to "bloat." This is the most common code smell as developers build on top of their existing code and add new functionality, adding complexity to the code and making it difficult for another person to understand the code. Bloaters can be refactored by extracting some functionality or redundant code into a new method.
 
-2. Feature Envy:
+2. Couplers: Feature envy, message chain, and middleman classes are some examples of couplers. The code smell we identified was Feature Envy which occurs when a method accesses data from another object more than its own data. It can be corrected by moving a method into a more appropriate class or extracting the method by splitting it into more relevant classes. 
 
 ## Testing Code
 
