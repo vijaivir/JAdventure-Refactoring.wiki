@@ -25,3 +25,4 @@ The IntelliJ Deodorant plugin (any other methods?) was used to identify the foll
 | Owen      | Reviewed Long Method in Entity Class PR                            | 15 mins    |
 | Jai       | Code smell analysis and refactored long methods                    | 1 hr       |
 | Jai       | Drafted Wiki Introduction and Code Smells section                  | 30 mins    |
+| Owen      | Reviewed Jai's Refactoring Long Methods PR                         | 20 mins    |
