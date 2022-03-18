@@ -54,10 +54,10 @@ SonarLint does not show code smell for cognitive complexity for this method anym
 
 4. Rerun test to ensure that functionality did not change due to refactoring
 Step one of the refactoring process ensured that all of the extracted lines of code were covered in unit test. The refactored code passed all tests. The tests were ran twice:
-1. Running tests in the IDE
+* Running tests in the IDE
 <img width="1674" alt="entity, post tests" src="https://user-images.githubusercontent.com/70666840/159063584-c9cdcabe-63aa-4f5e-867b-4373cfeae0dc.png">
 
-2. The CI running unit tests whenever a commit is made on pull request
+* The CI running unit tests whenever a commit is made on pull request
 <img width="944" alt="Screen Shot 2022-03-18 at 11 39 15 AM" src="https://user-images.githubusercontent.com/70666840/159064055-efceaa8b-2875-47c1-9e75-af528c88a53b.png">
 
 The passing tests confirm the unchanged functionality of the refracted code.
