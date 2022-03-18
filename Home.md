@@ -1,14 +1,16 @@
-# Introduction
+# Milestone 2
 
-# Code Smells
+## Introduction
 
-# Testing Code
+## Code Smells
 
-# Refactoring
+## Testing Code
 
-## Refactoring 1: 
+## Refactoring
 
-# Team work log 
+### Refactoring 1: 
+
+## Team work log 
 | Member(s) | Task                             | Time Spent |
 | --------- | -------------------------------- | ---------- |
 | Owen      | Reorganized wiki for Milestone 2 | 10 mins    |
