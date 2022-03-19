@@ -21,6 +21,7 @@ The coverage of the unit tests that were were typically between 70-100% of lines
 <img width="501" alt="Screen Shot 2022-03-18 at 5 39 37 PM" src="https://user-images.githubusercontent.com/70666840/159099887-177f2098-c35a-4476-a0dc-3e47c032eef5.png">
 
 Tests added:
+
 testEquipItem_ItemAlreadyInLocation- This test was added to increase coverage of the Entity class, specifically in the equipItem method. This test covered the case when an item is being equipped in a location that already has a item
 
 ## Refactoring
