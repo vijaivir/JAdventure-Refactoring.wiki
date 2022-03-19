@@ -3,7 +3,6 @@
 Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-java) for Milestone 1 was comparatively small and we were unable to recognize sufficient code smells and refactoring opportunities. After exploring several projects, we decided to work on JAdventure, a text-based Role Playing Game (RPG) written in Java. We chose this project as we were able to identify a variety of code smells and it had a greater unit test coverage.  
 
 ## Code Smells
-describe the identified code smells and how you identified them
 
 The IntelliJ Deodorant plugin, SonarLint plugin, and manual inspections were used to identify the following code smells:
 
