@@ -3,8 +3,7 @@
 Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-java) for Milestone 1 was comparatively small and we were unable to recognize sufficient code smells and refactoring opportunities. After exploring several projects, we decided to work on JAdventure, a text-based Role Playing Game (RPG) written in Java. We chose this project as we were able to identify a variety of code smells and it had a greater unit test coverage.  
 
 ## Code Smells
-describe the identified code smells and how you identified them
-The IntelliJ Deodorant plugin, SonarLint plugin and manual inspections were used to identify the following code smells:
+The IntelliJ Deodorant plugin, SonarLint plugin, and manual inspections were used to identify the following code smells:
 
 1. Bloaters: Long methods, large classes, long parameter lists, or not creating small classes for small objects cause the code to "bloat." This is the most common code smell as developers build on top of their existing code and add new functionality, adding complexity to the code and making it difficult for another person to understand the code. Bloaters can be refactored by extracting some functionality or redundant code into a new method.
 
@@ -67,6 +66,8 @@ Step one of the refactoring process ensured that all of the extracted lines of c
 <img width="944" alt="Screen Shot 2022-03-18 at 11 39 15 AM" src="https://user-images.githubusercontent.com/70666840/159064055-efceaa8b-2875-47c1-9e75-af528c88a53b.png">
 
 The passing tests confirm the unchanged functionality of the refracted code.
+
+### Refactoring 2: Long Method in Entity class
 
 ## Team work log 
 | Member(s) | Task                                                               | Time Spent |
