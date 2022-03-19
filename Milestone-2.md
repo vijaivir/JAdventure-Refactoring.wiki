@@ -35,7 +35,6 @@ Feature envy, message chain, and middleman classes are some examples of couplers
 		- This class only serves the functionality to update a `Player`'s status when they kill something. As this functionality is part of the `Player` it makes sense to move it to the class.
 
 ## Testing Code
-describe the coverage of the impacted code and any tests that you needed to add
 
 The coverage of the unit tests that were were typically between 70-100% of lines/class. Most of our refactoring were done in classes with high coverage, however, tests were added to increase the coverage as needed.
 
