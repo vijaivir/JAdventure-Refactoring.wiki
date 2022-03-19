@@ -15,7 +15,6 @@ Long methods, large classes, long parameter lists, or not creating small classes
 		- Identified using IntelliJ's SonarLint plugin
 		- The `equipItem` method was identified to have a cognitive complexity of 22 which is above SonarLint's recommended amount of 15.
 		- Long methods make code harder to maintain and decrease the readability of code. 
-
         - `startConversation` method in `ConversationManager` class
 
 ### Couplers
