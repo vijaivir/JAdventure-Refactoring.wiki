@@ -3,25 +3,37 @@
 Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-java) for Milestone 1 was comparatively small and we were unable to recognize sufficient code smells and refactoring opportunities. After exploring several projects, we decided to work on JAdventure, a text-based Role Playing Game (RPG) written in Java. We chose this project as we were able to identify a variety of code smells and it had a greater unit test coverage.  
 
 ## Code Smells
-The IntelliJ Deodorant plugin, SonarLint plugin, and manual inspections were used to identify the following code smells:
+describe the identified code smells and how you identified them
 
-1. Bloaters: Long methods, large classes, long parameter lists, or not creating small classes for small objects cause the code to "bloat." This is the most common code smell as developers build on top of their existing code and add new functionality, adding complexity to the code and making it difficult for another person to understand the code. Bloaters can be refactored by extracting some functionality or redundant code into a new method.
+The IntelliJ Deodorant plugin, SonarLint plugin and manual inspections were used to identify the following code smells:
 
-* Long Method in Entity
-* * Identified using IntelliJ's SonarLint plugin
-* * The equipItem method was identified to have a cognitive complexity of 22 which is above SonarLint's recommended amount of 15.
-* * Long Methods make code harder to maintain and decrease the readability of code. 
+### Bloaters
+Long methods, large classes, long parameter lists, or not creating small classes for small objects cause the code to "bloat." This is the most common code smell as developers build on top of their existing code and add new functionality, adding complexity to the code and making it difficult for another person to understand the code. Bloaters can be refactored by extracting some functionality or redundant code into a new method.
 
-2. Couplers: Feature envy, message chain, and middleman classes are some examples of couplers. The code smell we identified was Feature Envy which occurs when a method accesses data from another object more than its own data. It can be corrected by moving a method into a more appropriate class or extracting the method by splitting it into more relevant classes. 
+- Long Methods
+	- `equipItem` method in `Entity` class
+		- Identified using IntelliJ's SonarLint plugin
+		- The `equipItem` method was identified to have a cognitive complexity of 22 which is above SonarLint's recommended amount of 15.
+		- Long methods make code harder to maintain and decrease the readability of code. 
+
+### Couplers
+Feature envy, message chain, and middleman classes are some examples of couplers. The code smell we identified was Feature Envy which occurs when a method accesses data from another object more than its own data. It can be corrected by moving a method into a more appropriate class or extracting the method by splitting it into more relevant classes. 
+
+- Feature Envy
+	-  `attack` method in `BattleMenu` class
+		- Identified using IntelliJ's IntelliJDeodorant plugin
+		- The `attack` method was identified as having 7 data accesses to the `Entity` class and only 1 to `BattleMenu`. The one to `BattleMenu` was just to a `Random` import and so isn't a true access of the class.
 
 ## Testing Code
 describe the coverage of the impacted code and any tests that you needed to add
+
 The coverage of the unit tests that were were typically between 70-100% of lines/class. Most of our refactoring were done in classes with high coverage, however, tests were added to increase the coverage as needed.
+
 <img width="501" alt="Screen Shot 2022-03-18 at 5 39 37 PM" src="https://user-images.githubusercontent.com/70666840/159099887-177f2098-c35a-4476-a0dc-3e47c032eef5.png">
 
-Tests added:
-
-testEquipItem_ItemAlreadyInLocation- This test was added to increase coverage of the Entity class, specifically in the equipItem method. This test covered the case when an item is being equipped in a location that already has a item
+### Tests added
+#### `testEquipItem_ItemAlreadyInLocation`
+This test was added to increase coverage of the Entity class, specifically in the equipItem method. This test covered the case when an item is being equipped in a location that already has a item
 
 ## Refactoring
 describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
