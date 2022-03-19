@@ -15,7 +15,7 @@ Long methods, large classes, long parameter lists, or not creating small classes
 		- Identified using IntelliJ's SonarLint plugin
 		- The `equipItem` method was identified to have a cognitive complexity of 22 which is above SonarLint's recommended amount of 15.
 		- Long methods make code harder to maintain and decrease the readability of code. 
-        - `startConversation` method in `ConversationManager` class
+	- `startConversation` method in `ConversationManager` class
 
 ### Couplers
 Feature envy, message chain, and middleman classes are some examples of couplers. The code smell we identified was Feature Envy which occurs when a method accesses data from another object more than its own data. It can be corrected by moving a method into a more appropriate class or extracting the method by splitting it into more relevant classes. 
