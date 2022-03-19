@@ -56,42 +56,48 @@ describe the planned refactoring, describe which steps where performed and how (
 
 ### Refactoring 1: Long Method in Entity class
 The planned refactoring:
-1. Add test in EntityTest for the case when an item is being equipped in a location that already has a item
-2. Use IntelliJ's built in refactoring tools to extract a method from lines 193-211 of Entity class
+1. Add test in `EntityTest` for the case when an item is being equipped in a location that already has a item
+2. Use IntelliJ's built in refactoring tools to extract a method from lines 193-211 of `Entity` class
 3. Rerun test to ensure that functionality did not change due to refactoring
 
-The equipItem prior to refactoring
+The `equipItem` prior to refactoring
+
 <img width="1675" alt="Entity, long method 1" src="https://user-images.githubusercontent.com/70666840/159056468-05d7a24d-13a4-48af-aa2b-2a2f8862eb20.png">
 <img width="1673" alt="Entity, long method 2" src="https://user-images.githubusercontent.com/70666840/159056480-097def82-4ed0-4646-9c7e-2fc7473a9f04.png">
 
 Steps taken:
-1. Increase coverage of unit tests in equipItem method
-* Added a test testEquipItem_ItemAlreadyInLocation in EntityTest to cover case when an item is being equipped in a location that already has a item
-2. Use IntelliJ's built in refactoring tools to extract a method from lines 193-211 of equipItem method
-* By selecting the lines that you want extracted, we can right click then go Refract->Extract Method.
-* The automated tool made a getEquipmentLocation method that returned an EquipmentLocation
+1. Increase coverage of unit tests in `equipItem` method
+	- Added a test `testEquipItem_ItemAlreadyInLocation` in `EntityTest` to cover case when an item is being equipped in a location that already has a item
+2. Use IntelliJ's built in refactoring tools to extract a method from lines 193-211 of `equipItem` method
+	- By selecting the lines that you want extracted, we can right click then go Refract->Extract Method.
+	- The automated tool made a `getEquipmentLocation` method that returned an `EquipmentLocation`
+
 <img width="838" alt="Entity, extracting process" src="https://user-images.githubusercontent.com/70666840/159064548-88b34b90-f881-4d69-a708-82d13467050a.png">
+
 3. Modify the auto-generated method 
-* With suggestion from team members, the new method was changed from getEquipmentLocation to deequipEquipment
-* The code that changed the place variable was removed from extracted method and placed back into equipItem function
-* Return value deequipEquipment was changed to void as the place variable is not changed anymore
-* These changes further increased the readability of the code as developers won't need to read through the deequipEquipment method to see how the place variable is changed. 
-The equipItem after to refactoring:
+	- With suggestion from team members, the new method was changed from `getEquipmentLocation` to `deequipEquipment`
+	- The code that changed the place variable was removed from extracted method and placed back into `equipItem` function
+	- Return value `deequipEquipment` was changed to void as the place variable is not changed anymore
+	- These changes further increased the readability of the code as developers won't need to read through the `deequipEquipment` method to see how the place variable is changed. 
+
+The `equipItem` after to refactoring:
+
 <img width="1601" alt="entity, changed equipitem" src="https://user-images.githubusercontent.com/70666840/159058026-15647128-ae19-4030-89c6-37814b05ef94.png">
 
-New deequipEquipment method:
+New `deequipEquipment` method:
+
 <img width="921" alt="entity, modified extracted method" src="https://user-images.githubusercontent.com/70666840/159058038-0b85329c-3931-496f-ad51-8cf421e4e4bc.png">
 
 SonarLint does not show code smell for cognitive complexity for this method anymore. 
+
 <img width="1138" alt="entity SonarLint after" src="https://user-images.githubusercontent.com/70666840/159058089-dd99377d-2c2f-4ead-bf5b-e5f14c03f447.png">
 
-4. Rerun test to ensure that functionality did not change due to refactoring
-Step one of the refactoring process ensured that all of the extracted lines of code were covered in unit test. The refactored code passed all tests. The tests were ran twice:
-* Running tests in the IDE
-<img width="1674" alt="entity, post tests" src="https://user-images.githubusercontent.com/70666840/159063584-c9cdcabe-63aa-4f5e-867b-4373cfeae0dc.png">
+4. Rerun test to ensure that functionality did not change due to refactoring. Step one of the refactoring process ensured that all of the extracted lines of code were covered in unit test. The refactored code passed all tests. The tests were ran twice:
+	- Running tests in the IDE
+	<img width="1674" alt="entity, post tests" src="https://user-images.githubusercontent.com/70666840/159063584-c9cdcabe-63aa-4f5e-867b-4373cfeae0dc.png">
 
-* The CI running unit tests whenever a commit is made on pull request
-<img width="944" alt="Screen Shot 2022-03-18 at 11 39 15 AM" src="https://user-images.githubusercontent.com/70666840/159064055-efceaa8b-2875-47c1-9e75-af528c88a53b.png">
+	- The CI running unit tests whenever a commit is made on pull request
+	<img width="944" alt="Screen Shot 2022-03-18 at 11 39 15 AM" src="https://user-images.githubusercontent.com/70666840/159064055-efceaa8b-2875-47c1-9e75-af528c88a53b.png">
 
 The passing tests confirm the unchanged functionality of the refracted code.
 
