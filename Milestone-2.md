@@ -131,3 +131,4 @@ This refactoring also made the code more readable and easier to understand. Afte
 | Jai       | Drafted Wiki Introduction and Code Smells section                  | 30 mins    |
 | Owen      | Reviewed Jai's Refactoring Long Methods PR                         | 20 mins    |
 | Karen     | Added to code smells and refactoring sections of wiki              | 45 mins    |
+| Jai       | Added to Refactoring and Code Smells section of Wiki               | 40 mins    |
