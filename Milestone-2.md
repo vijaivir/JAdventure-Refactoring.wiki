@@ -137,18 +137,179 @@ This refactoring also made the code more readable and easier to understand. Afte
 
 ![](https://github.com/realjaidhaliwal/game-of-life-modern-java/blob/d7547626d91771967c37197abce0e7d0ef2129d7/screenshots/Screen%20Shot%202022-03-18%20at%208.36.18%20PM.png)
 
+### Refactoring 4: Feature Envy of the `Entity` class in `BattleMenu` class
+
+#### The planned refactoring:
+
+1. Add tests in `EntityTest` for the `attack` method
+2. Use IntelliJ's built in refactoring tools to move the method from the `BattleMenu` class to the `Entity` class
+3. Rerun test to ensure that functionality did not change due to refactoring
+
+#### Steps taken:
+
+##### 1. Add Tests
+The `testPlayerAttacksGoblin` and `testGoblinAttacksPlayer` tests were added to the `Entity` class to test that the attack method triggers a health change in the receiving entity. Specifically, a player entity attacking a goblin entity and vice versa.
+
+```Java
+	@Test
+    public void testPlayerAttacksGoblin() {
+        Player player = Player.load("sewer_rat_test");
+        Monster gobo = new Goblin(player.getLevel());
+        // Guarantee damage
+        gobo.setArmour(0);
+
+        int initial_health = gobo.getHealth();
+        player.attack(gobo);
+        int final_health = gobo.getHealth();
+        assertTrue("Failure - goblin did not take damage, this should be guaranteed", initial_health>final_health);
+        assertTrue("Failure - health is negative", final_health>=0);
+    }
+
+    @Test
+    public void testGoblinAttacksPlayer() {
+        Player player = Player.load("sewer_rat_test");
+        Monster gobo = new Goblin(player.getLevel());
+        // Guarantee damage
+        player.setArmour(0);
+
+        int initial_health = player.getHealth();
+        gobo.attack(player);
+        int final_health = player.getHealth();
+        assertTrue("Failure - goblin did not take damage, this should be guaranteed", initial_health>final_health);
+        assertTrue("Failure - health is negative", final_health>=0);
+    }
+```
+
+##### 2. Refactor
+The automatic refactor was performed by IntelliJDeodorant. 
+
+There were issues with this as the `Random` library was used through a parameter input of the `BattleMenu` class instead of importing the library into `Entity`. This was fixed manually.
+
+Changed method name from `attack` to `startCombat` to better describe functionality and distinguish the method from the existing `attack` method in `Entity`.
+
+##### 3. Testing
+All tests passed.
+
+```Bash
+Results :
+
+
+
+
+Tests run: 77, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.079 s
+[INFO] Finished at: 2022-03-18T04:04:55Z
+[INFO] ------------------------------------------------------------------------
+```
+
+#### Assessment
+The `attack` method was only used in the `BattleMenu` class, however, it is conceivable that its functionality could be used in other parts of the game in the future. Since, the method relies solely on the `Entity` class, it makes sense to move the method to a more general and accessible location.
+
+### Refactoring 5: Feature Envy of the `Player` class in `BattleMenu` class
+
+#### The planned refactoring:
+
+1. Add tests for the `equip`, `unequip`, and `viewStats` methods
+2. Use IntelliJ's built in refactoring tools to move the methods from the `BattleMenu` class to the `Player` class
+3. Rerun test to ensure that functionality did not change due to refactoring
+
+#### Steps taken:
+
+##### 1. Add Tests
+These methods utilize player input, so, rather than implementing functional testing I've will instead perform manual testing to confirm proper refactoring. Given the simplicity of these methods, I believe this is adequate.
+
+##### 2. Refactor
+The automatic refactor was performed by IntelliJDeodorant. 
+
+Changed method names of `equip` and `unequip` to `promptEquip` and `promptUnequip` to better describe functionality and distinguish the methods from existing methods.
+
+##### 3. Testing
+All automated tests passed. Manual testing was successful.
+
+```Bash
+Results :
+
+
+
+
+Tests run: 77, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.018 s
+[INFO] Finished at: 2022-03-18T05:38:36Z
+[INFO] ------------------------------------------------------------------------
+```
+
+#### Assessment
+The `equip`, `unequip`, and `viewStats` methods were only used in the `BattleMenu` class, however, it is conceivable that their functionality could be used in other parts of the game in the future. Since, the methods rely solely on the `Player` class, it makes sense to move them to a more general and accessible location.
+
+### Refactoring 6: Merge the `CharacterChange` class into `Player` class
+
+#### The planned refactoring:
+
+1. Add tests for the methods of `CharacterChange`
+2. Use IntelliJ's built in refactoring tools to move the methods from the `BattleMenu` class to the `Player` class
+3. Rerun test to ensure that functionality did not change due to refactoring
+
+#### Steps taken:
+
+##### 1. Add Tests
+Added a test case to check if a player's levels are adjusted properly when the functionality of `CharacterChange` is triggered.
+
+```Java
+	@Test
+    public void playerTypeTest() {
+        Player player = Player.load("sewer_rat_test");
+        assertEquals("Failure - test player not properly loaded", "Sewer Rat", player.getCurrentCharacterType());
+        player.trigger("kill", "Brotherhood Member");
+        assertEquals("Failure - test player type did not change", "Syndicate Member", player.getCurrentCharacterType());
+    }
+```
+
+##### 2. Refactor
+The automatic refactor was performed by IntelliJDeodorant. The `trigger` and `checkForCharacterChange` methods were appended to the `Player` class.
+
+##### 3. Testing
+All automated tests passed.
+
+```Bash
+Results :
+
+
+
+
+Tests run: 75, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.872 s
+[INFO] Finished at: 2022-03-18T01:16:45Z
+[INFO] ------------------------------------------------------------------------
+```
+
+#### Assessment
+This refactoring centralizes some of the of functionality of the `Player` class, however, it also increases the length of the `Player` class, an already large class. For these reasons the effectiveness of this refactoring is debatable. Personally, I would prefer to merge the classes if this were my own project.
+
 ## Team work log 
-| Member(s) | Task                                                               | Time Spent |
-| --------- | ------------------------------------------------------------------ | ---------- |
-| All       | Searched for new Java project.                                     | 45 mins    |
-| Owen      | Reorganized wiki for Milestone 2                                   | 10 mins    |
-| Owen      | Setup workflow to run tests                                        | 20 mins    |
-| Owen      | Refactored feature envy code smells and updated test coverage      | 6 hrs      |
-| Karen     | Analyzed code for code smells                                      | 30 mins    |
-| Karen     | Added unit tests and refactored Long Method in Entity Class        | 1.5 hrs    |
-| Owen      | Reviewed Long Method in Entity Class PR                            | 15 mins    |
-| Jai       | Code smell analysis and refactored long methods                    | 1 hr       |
-| Jai       | Drafted Wiki Introduction and Code Smells section                  | 30 mins    |
-| Owen      | Reviewed Jai's Refactoring Long Methods PR                         | 20 mins    |
-| Karen     | Added to code smells and refactoring sections of wiki              | 45 mins    |
-| Jai       | Added to Refactoring and Code Smells section of Wiki               | 40 mins    |
+| Member(s) | Task                                                                         | Time Spent |
+| --------- | ---------------------------------------------------------------------------- | ---------- |
+| All       | Searched for new Java project.                                               | 45 mins    |
+| Owen      | Reorganized wiki for Milestone 2                                             | 10 mins    |
+| Owen      | Setup workflow to run tests                                                  | 20 mins    |
+| Owen      | Refactored feature envy code smells and updated test coverage                | 6 hrs      |
+| Karen     | Analyzed code for code smells                                                | 30 mins    |
+| Karen     | Added unit tests and refactored Long Method in Entity Class                  | 1.5 hrs    |
+| Owen      | Reviewed Long Method in Entity Class PR                                      | 15 mins    |
+| Jai       | Code smell analysis and refactored long methods                              | 1 hr       |
+| Jai       | Drafted Wiki Introduction and Code Smells section                            | 30 mins    |
+| Owen      | Reviewed Jai's Refactoring Long Methods PR                                   | 20 mins    |
+| Karen     | Added to code smells and refactoring sections of wiki                        | 45 mins    |
+| Jai       | Added to Refactoring and Code Smells section of Wiki                         | 40 mins    |
+| Owen      | Added to Refactoring and Code Smells section of Wiki and improved formatting | 1.75 hrs   |
