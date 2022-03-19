@@ -52,8 +52,6 @@ These tests were added to the `Entity` class to test that the attack method trig
 This test covers the functionality to update the `Player` type on kill that was previously in the `CharacterChange` class.
 
 ## Refactoring
-describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
-
 ### Refactoring 1: Long Method in `Entity` class
 The planned refactoring:
 1. Add test in `EntityTest` for the case when an item is being equipped in a location that already has a item
