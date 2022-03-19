@@ -18,6 +18,7 @@ The IntelliJ Deodorant plugin, SonarLint plugin and manual inspections were used
 ## Testing Code
 describe the coverage of the impacted code and any tests that you needed to add
 
+
 ## Refactoring
 describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
 
@@ -37,7 +38,7 @@ Steps taken:
 2. Use IntelliJ's built in refactoring tools to extract a method from lines 193-211 of equipItem method
 * By selecting the lines that you want extracted, we can right click then go Refract->Extract Method.
 * The automated tool made a getEquipmentLocation method that returned an EquipmentLocation
-<img width="1676" alt="Entity, extracting process" src="https://user-images.githubusercontent.com/70666840/159064548-88b34b90-f881-4d69-a708-82d13467050a.png">
+<img width="838" alt="Entity, extracting process" src="https://user-images.githubusercontent.com/70666840/159064548-88b34b90-f881-4d69-a708-82d13467050a.png">
 3. Modify the auto-generated method 
 * With suggestion from team members, the new method was changed from getEquipmentLocation to deequipEquipment
 * The code that changed the place variable was removed from extracted method and placed back into equipItem function
