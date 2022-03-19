@@ -101,32 +101,36 @@ SonarLint does not show code smell for cognitive complexity for this method anym
 
 The passing tests confirm the unchanged functionality of the refracted code.
 
-### Refactoring 2: Long Method in ConversationManager
+### Refactoring 2: Long Method in `ConversationManager`
 
-The IntelliJ Deodorant Plugin identified a long method [startConversation](https://github.com/realjaidhaliwal/JAdventure-Refactoring/blob/76ba42f4d6000482cd081dc816b480d36810a05a/src/main/java/com/jadventure/game/conversation/ConversationManager.java#L112) in the Conversation Manager class. The plan to refactor this method was to use Deodorants automatic refactor to create new getLine() and getLines() methods. 
+The IntelliJ Deodorant Plugin identified a long method [`startConversation`](https://github.com/realjaidhaliwal/JAdventure-Refactoring/blob/76ba42f4d6000482cd081dc816b480d36810a05a/src/main/java/com/jadventure/game/conversation/ConversationManager.java#L112) in the `ConversationManager` class. The plan to refactor this method was to use Deodorants automatic refactor to create new `getLine` and `getLines` methods. 
 
 The following screenshots show the method before and after the refactoring:
 
-**Before**
+**Before:**
+
 ![](https://github.com/realjaidhaliwal/game-of-life-modern-java/blob/d7547626d91771967c37197abce0e7d0ef2129d7/screenshots/Screen%20Shot%202022-03-18%20at%208.40.34%20PM.png)
 
-**After**
+**After:**
+
 ![](https://github.com/realjaidhaliwal/game-of-life-modern-java/blob/d7547626d91771967c37197abce0e7d0ef2129d7/screenshots/Screen%20Shot%202022-03-18%20at%208.39.39%20PM.png)
 
 Although this refactoring didn't enhance the software performance, it made the code more readable and easier to understand. After the refactoring was complete, all the unit tests still passed and it did not break the software.
 
 ![](https://github.com/realjaidhaliwal/game-of-life-modern-java/blob/d7547626d91771967c37197abce0e7d0ef2129d7/screenshots/Screen%20Shot%202022-03-18%20at%208.36.44%20PM.png)
 
-### Refactoring 3: Long Method in Player class
+### Refactoring 3: Long Method in `Player` class
 
-The IntelliJ Deodorant Plugin also identified another long method [checkForCharacterChange](https://github.com/realjaidhaliwal/JAdventure-Refactoring/blob/76ba42f4d6000482cd081dc816b480d36810a05a/src/main/java/com/jadventure/game/entities/Player.java#L552) in the Player class. The plan to refactor this method was to use Deodorants automatic refactor to create a new getString() method but after feedback from Owen the method was named more appropriately to getHighestCharacter(). 
+The IntelliJ Deodorant Plugin also identified another long method [`checkForCharacterChange`](https://github.com/realjaidhaliwal/JAdventure-Refactoring/blob/76ba42f4d6000482cd081dc816b480d36810a05a/src/main/java/com/jadventure/game/entities/Player.java#L552) in the `Player` class. The plan to refactor this method was to use Deodorants automatic refactor to create a new `getString` method but after feedback from Owen the method was named more appropriately to `getHighestCharacter`. 
 
 The following screenshots show the method before and after the refactoring:
 
-**Before**
+**Before:**
+
 ![](https://github.com/realjaidhaliwal/game-of-life-modern-java/blob/d7547626d91771967c37197abce0e7d0ef2129d7/screenshots/Screen%20Shot%202022-03-18%20at%208.40.34%20PM.png)
 
-**After**
+**After:**
+
 ![](https://github.com/realjaidhaliwal/game-of-life-modern-java/blob/d7547626d91771967c37197abce0e7d0ef2129d7/screenshots/Screen%20Shot%202022-03-18%20at%208.32.34%20PM.png)
 
 This refactoring also made the code more readable and easier to understand. After the refactoring was complete, all the unit tests still passed as shown by the execution of the JAdventure unit test workflow below:
