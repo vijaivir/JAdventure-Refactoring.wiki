@@ -43,7 +43,7 @@ The coverage of the unit tests that were were typically between 70-100% of lines
 
 ### Tests added
 #### `testEquipItem_ItemAlreadyInLocation`
-This test was added to increase coverage of the Entity class, specifically in the equipItem method. This test covered the case when an item is being equipped in a location that already has a item
+This test was added to increase coverage of the `Entity` class, specifically in the `equipItem` method. This test covered the case when an item is being equipped in a location that already has a item
 
 #### `testPlayerAttacksGoblin` and `testGoblinAttacksPlayer`
 These tests were added to the `Entity` class to test that the attack method triggers a health change in the receiving entity. Specifically, a player entity attacking a goblin entity and vice versa.
