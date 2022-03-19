@@ -17,7 +17,11 @@ The IntelliJ Deodorant plugin, SonarLint plugin and manual inspections were used
 
 ## Testing Code
 describe the coverage of the impacted code and any tests that you needed to add
+The coverage of the unit tests that were were typically between 70-100% of lines/class. Most of our refactoring were done in classes with high coverage, however, tests were added to increase the coverage as needed.
+<img width="501" alt="Screen Shot 2022-03-18 at 5 39 37 PM" src="https://user-images.githubusercontent.com/70666840/159099887-177f2098-c35a-4476-a0dc-3e47c032eef5.png">
 
+Tests added:
+testEquipItem_ItemAlreadyInLocation- This test was added to increase coverage of the Entity class, specifically in the equipItem method. This test covered the case when an item is being equipped in a location that already has a item
 
 ## Refactoring
 describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
