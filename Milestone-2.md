@@ -20,12 +20,19 @@ Long methods, large classes, long parameter lists, or not creating small classes
 	- `checkForCharacterChange` method in `Player` class
 		- Identified using IntelliJ's Deodorant plugin
 ### Couplers
-Feature envy, message chain, and middleman classes are some examples of couplers. The code smell we identified was Feature Envy which occurs when a method accesses data from another object more than its own data. It can be corrected by moving a method into a more appropriate class or extracting the method by splitting it into more relevant classes. 
+Feature envy, message chain, and middleman classes are some examples of couplers. One code smell we identified was Feature Envy which occurs when a method accesses data from another object more than its own data. It can be corrected by moving a method into a more appropriate class or extracting the method by splitting it into more relevant classes. Another smell we identified was Inappropriate Intimacy. A classes methods served only to modify the fields of another class.
 
 - Feature Envy
 	-  `attack` method in `BattleMenu` class
 		- Identified using IntelliJ's IntelliJDeodorant plugin
 		- The `attack` method was identified as having 7 data accesses to the `Entity` class and only 1 to `BattleMenu`. The one to `BattleMenu` was just to a `Random` import and so isn't a true access of the class.
+	- `equip`, `unequip`, and `viewStats` method in `BattleMenu` class
+		- Identified using IntelliJ's IntelliJDeodorant plugin
+		- These methods were identified because they only used data from the `Player` class. 
+- Inappropriate Intimacy
+	-  Merged `CharacterChange` class into Player
+		- Identified using IntelliJ's IntelliJDeodorant plugin
+		- This class only serves the functionality to update a `Player`'s status when they kill something. As this functionality is part of the `Player` it makes sense to move it to the class.
 
 ## Testing Code
 describe the coverage of the impacted code and any tests that you needed to add
@@ -40,6 +47,9 @@ This test was added to increase coverage of the Entity class, specifically in th
 
 #### `testPlayerAttacksGoblin` and `testGoblinAttacksPlayer`
 These tests were added to the `Entity` class to test that the attack method triggers a health change in the receiving entity. Specifically, a player entity attacking a goblin entity and vice versa.
+
+#### `playerTypeTest`
+This test covers the functionality to update the `Player` type on kill that was previously in the `CharacterChange` class.
 
 ## Refactoring
 describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
