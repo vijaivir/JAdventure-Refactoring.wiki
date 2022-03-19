@@ -38,6 +38,9 @@ The coverage of the unit tests that were were typically between 70-100% of lines
 #### `testEquipItem_ItemAlreadyInLocation`
 This test was added to increase coverage of the Entity class, specifically in the equipItem method. This test covered the case when an item is being equipped in a location that already has a item
 
+#### `testPlayerAttacksGoblin` and `testGoblinAttacksPlayer`
+These tests were added to the `Entity` class to test that the attack method triggers a health change in the receiving entity. Specifically, a player entity attacking a goblin entity and vice versa.
+
 ## Refactoring
 describe the planned refactoring, describe which steps where performed and how (e.g., using the IDE). Use screen shots where appropriate. Describe an assessment of the merit of the result.  Demonstrate that the refactoring has not broken the software (run the unit tests)
 
